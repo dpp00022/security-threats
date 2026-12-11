@@ -31,3 +31,4 @@ jobs:
       - name: Remove temporal directory
         run: |
           rm -r ./zip_root
+      - uses: actions/checkout@master
