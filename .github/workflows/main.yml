@@ -2,6 +2,7 @@ name: Scan code with Snyk
 on: push
 jobs:
   security:
+    if: github.actor != 'github-actions'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@master
@@ -28,7 +29,11 @@ jobs:
           root_dir: ./zip_root
           file_path: ./zipped_code.zip
           verbose: true
-      - name: Remove temporal directory
+      - name: Remove temporal directory and commit
         run: |
           rm -r ./zip_root
-      - uses: actions/checkout@master
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add ./zipped_code.zip
+          git commit -m "Automatically added zipped code" --no-verify
+          git push --no-verify
