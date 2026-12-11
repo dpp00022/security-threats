@@ -20,9 +20,11 @@ jobs:
           sarif_file: snyk.sarif
       - name: Prepare file to zip
         run: |
-          mkdir zip_root
-          cp -a ./src/. ./zip_root/
-          cp -a ./server/. ./zip_root/
+          rm -f ./zipped_code.zip
+          mkdir -p zip_root/src
+          mkdir zip_root/server
+          cp -a ./src/. ./zip_root/src/
+          cp -a ./server/. ./zip_root/server/
       - name: Zip all source files
         uses: ihiroky/archive-action@v1
         with:
